@@ -17,11 +17,8 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Build release APK
-        # Hapus baris working-directory di bawah jika folder 'app' ada di halaman utama repo
-        working-directory: ./FeedingFrenzy 
         run: gradle assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: FeedingFrenzy-apk
-          # Sesuaikan path ini juga jika menggunakan working-directory
-          path: FeedingFrenzy/app/build/outputs/apk/release/*.apk
+          path: build/outputs/apk/release/*.apk
