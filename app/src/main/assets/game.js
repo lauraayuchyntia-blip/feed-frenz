@@ -552,6 +552,7 @@ function addScore(n, x, y, quiet) {
   if (G.score >= G.nextLifeAt) { G.lives++; G.nextLifeAt += 3000; sfx('extraLife'); banner('EXTRA LIFE!'); }
   if (v !== 0 && !quiet) addFloat(x, y, (v > 0 ? '+' : '') + v, F_TEXT, 0.9);
   growth();
+  if (S.type !== 'timedbonus' && S.score >= S.target && !S.clear && !S.over && !S.timeUp) stageClear();
 }
 function eatFish(f, byFury) {
   f.dead = true; P.eatT = .35;
